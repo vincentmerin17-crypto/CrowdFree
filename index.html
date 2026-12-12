@@ -1,0 +1,92 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crowd-Free | Smart Queue</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">C</span>
+      <div>
+        <b>Crowd-Free</b>
+        <small>SMART QUEUE SYSTEM</small>
+      </div>
+    </div>
+
+    <a href="/monitor" class="nav">◷ &nbsp; Queue Monitor</a>
+    <a href="/analytics" class="nav">▤ &nbsp; Analytics</a>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">OVERVIEW</p>
+        <h1>Queue dashboard</h1>
+        <p class="muted">Know before you go. Spend less time waiting.</p>
+      </div>
+      <div class="live"><span class="dot"></span> Dashboard active</div>
+    </header>
+
+    <section class="stats">
+      <article class="stat">
+        <span>OPEN COUNTERS</span>
+        <strong id="openCount">—</strong>
+        <small>Currently available</small>
+      </article>
+      <article class="stat">
+        <span>PEOPLE WAITING</span>
+        <strong id="waitingCount">—</strong>
+        <small>Across all counters</small>
+      </article>
+      <article class="stat">
+        <span>AVERAGE WAIT</span>
+        <strong id="averageWait">—</strong>
+        <small>Estimated minutes</small>
+      </article>
+    </section>
+
+    <section class="section-head">
+      <div>
+        <h2>Choose a service counter</h2>
+        <p class="muted">Join a queue or view its estimated waiting time.</p>
+      </div>
+      <button class="outline" onclick="loadQueues()">↻ Refresh</button>
+    </section>
+
+    <section id="cards" class="cards"></section>
+
+    <section class="bottom">
+      <article class="panel">
+        <div class="section-head">
+          <div>
+            <h2>Smart recommendation</h2>
+            <p class="muted">A balanced counter suggestion</p>
+          </div>
+        </div>
+        <div id="recommendation" class="recommend">
+          Checking counters…
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>Admin controls</h2>
+        <p class="muted">Demo actions for counter operators.</p>
+        <div id="adminControls" class="admin"></div>
+      </article>
+    </section>
+
+    <footer>
+      Crowd-Free · Rule-based prototype · Data stored locally in SQLite
+    </footer>
+  </main>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

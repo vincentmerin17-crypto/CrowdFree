@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queue Monitor | Crowd-Free</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<main>
+    <h1>Queue Monitor</h1>
+    <p class="muted">Monitor all service counters and waiting times.</p>
+
+    <section class="stats">
+        <article class="stat">
+            <span>OPEN COUNTERS</span>
+            <strong id="openCount">0</strong>
+        </article>
+
+        <article class="stat">
+            <span>PEOPLE WAITING</span>
+            <strong id="waitingCount">0</strong>
+        </article>
+
+        <article class="stat">
+            <span>AVERAGE WAIT</span>
+            <strong id="averageWait">0 min</strong>
+        </article>
+    </section>
+
+    <h2>Current Queue Status</h2>
+    <br>
+
+    <section id="monitor" class="cards"></section>
+
+    <br>
+    <a href="/">← Back to Dashboard</a>
+</main>
+
+<script>
+async function loadMonitor() {
+    const response = await fetch("/api/queues");
+    const queues = await response.json();
+
+    const open = queues.filter(q => q.open).length;
+    const waiting = queues.reduce((sum, q) => sum + q.waiting, 0);
+    const average = queues.length
+        ? Math.round(queues.reduce((sum, q) => sum + q.wait, 0) / queues.length)
+        : 0;
+
+    document.getElementById("openCount").textContent = open;
+    document.getElementById("waitingCount").textContent = waiting;
+    document.getElementById("averageWait").textContent = average + " min";
+
+    document.getElementById("monitor").innerHTML =
+        queues.map(q => `
+            <article class="queue-card">
+                <h2>${q.name}</h2>
+                <p>Status: ${q.open ? "OPEN" : "CLOSED"}</p>
+                <div class="wait">${q.wait} <small>min estimated</small></div>
+                <p>${q.waiting} people waiting</p>
+                <p>Service rate: ${q.rate} people/min</p>
+            </article>
+        `).join("");
+}
+
+loadMonitor();
+setInterval(loadMonitor, 10000);
+</script>
+
+</body>
+</html>
